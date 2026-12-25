@@ -1,0 +1,25 @@
+{
+  "libraries": [
+    {
+      "id": "saatva-bed",
+      "enabled": true,
+      "python_path": ".",
+      "factory": "server:create_mcp",
+      "call": {
+        "transport": "streamable-http",
+        "path": "/mcp-libraries/saatva-bed",
+        "auth": "gauth-bearer",
+        "username": "chee"
+      },
+      "standalone": {
+        "host": "127.0.0.1",
+        "port": 8952,
+        "path": "/mcp"
+      },
+      "stub": {
+        "repo": "twilio-lookup-mcp",
+        "launcher": "main.py"
+      }
+    }
+  ]
+}
