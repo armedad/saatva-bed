@@ -51,6 +51,6 @@ The tool returns schema version 1: two devices, one per split-base receiver, wit
 
 Copy `bridge-config.example.json` to `bridge-config.json` and put in the receiver names and addresses from a Bluetooth scan. The bed accepts one Bluetooth controller at a time. After 90 seconds of idle the library disconnects.
 
-Short presses are `head_up`, `head_down`, `feet_up`, and `feet_down`. Continuous moves use `start_head_up`, `start_head_down`, `start_feet_up`, and `start_feet_down` until `stop`. `stop` takes `side` and defaults to `both`.
+Short presses are `head_up`, `head_down`, `feet_up`, and `feet_down`. Continuous moves use `start_head_up`, `start_head_down`, `start_feet_up`, and `start_feet_down` until `stop`. While that same continuous move is running, another short press of the same button stops it. `stop` takes `side` and defaults to `both`.
 
 The other tools match the Adjustable Base Plus remote: `flat`, `zero_g`, `anti_snore`, `memory_1`, `memory_2`, `save_memory_1`, `save_memory_2`, `tv`, `light`, `massage`, `massage_mode`, `head_massage_up`, `head_massage_down`, `foot_massage_up`, `foot_massage_down`, `massage_timer_10`, and `massage_timer_20`. Saving a memory requires `confirm: true`.

@@ -89,6 +89,16 @@ class BedBridge:
             raise ValueError(f"{command} is not a move button")
         addresses = resolve_side(side, self.config["receivers"])
         async with self.lock:
+            if addresses and all(self.moving.get(address) == command for address in addresses):
+                await self._stop_move(addresses)
+                if self.link.connected_addresses:
+                    self._arm_idle()
+                result = self.status()
+                result["command"] = command
+                result["side"] = side
+                result["pulse"] = False
+                result["stopped"] = True
+                return result
             await self._connect(addresses)
             try:
                 await self._stop_move(addresses)

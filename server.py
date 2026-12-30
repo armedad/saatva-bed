@@ -32,6 +32,7 @@ def create_mcp() -> FastMCP:
             "Controls the Saatva adjustable bed over Bluetooth. "
             "head_up, head_down, feet_up, and feet_down are short presses. "
             "start_head_up and the other start tools keep moving until stop. "
+            "If that same continuous move is already running, another short press of the same button stops it. "
             "side is both, QRRM153912, or QRRM147600. "
             "stop accepts the same side values and defaults to both. "
             "A continuous move stops by itself after max_move_seconds if stop is not called. "
